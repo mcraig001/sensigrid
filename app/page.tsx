@@ -102,6 +102,10 @@ export default function LandingPage() {
         <p style={{ marginTop: 12, fontSize: 12, color: 'var(--text-dim)' }}>
           No credit card. No spam. Unsubscribe anytime.
         </p>
+        <p style={{ marginTop: 16, fontSize: 14, color: 'var(--text-dim)' }}>
+          Already want to try it?{' '}
+          <a href="/app" style={{ color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>Open the tool →</a>
+        </p>
       </section>
 
       {/* Problem */}

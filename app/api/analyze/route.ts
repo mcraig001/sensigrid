@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { readFile } from 'fs/promises';
+import { supabaseAdmin } from '@/lib/supabase';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import * as XLSX from 'xlsx';
@@ -174,6 +175,16 @@ export async function POST(req: NextRequest) {
 
     const elapsed = Date.now() - t0;
     console.log(`[analyze] ${totalScenarios} scenarios in ${elapsed}ms`);
+
+    // Log to agent_log (non-blocking)
+    supabaseAdmin().from('agent_log').insert({
+      agent_name: 'sensigrid_analyze',
+      venture: 'sensigrid',
+      action: 'analyze',
+      status: 'ok',
+      result: `${totalScenarios} scenarios in ${elapsed}ms`,
+      metadata: { scenarios: totalScenarios, elapsed, inputs: inputs.length },
+    }).then(() => {}, () => {});
 
     return Response.json({
       ok: true,
