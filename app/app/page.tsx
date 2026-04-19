@@ -64,7 +64,7 @@ export default function AppPage() {
             <GridIcon />
             <span style={{ fontWeight: 700, letterSpacing: '-0.02em', fontSize: 16 }}>SensiGrid</span>
           </Link>
-          <span style={{ fontSize: 12, color: 'var(--text-dim)', background: 'rgba(34,211,165,0.1)', padding: '3px 10px', borderRadius: 99, fontWeight: 600, color: 'var(--accent)' }}>
+          <span style={{ fontSize: 12, background: 'rgba(34,211,165,0.1)', padding: '3px 10px', borderRadius: 99, fontWeight: 600, color: 'var(--accent)' }}>
             Beta
           </span>
         </div>
