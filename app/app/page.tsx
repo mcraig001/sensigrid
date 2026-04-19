@@ -36,6 +36,7 @@ export default function AppPage() {
       const json = await res.json();
 
       if (!res.ok) throw new Error(json.error ?? 'Upload failed');
+      sessionStorage.setItem(`sg_upload_${json.id}`, JSON.stringify(json));
       router.push(`/app/${json.id}`);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Upload failed. Try again.');
